@@ -5,7 +5,8 @@
     var k = ['d', 'flat', 'depth', 'D', 'H', 'gap'];
     for (var i = 0; i < k.length; i++) if (!isFinite(p[k[i]])) return 'broj';
     if (p.d < 3 || p.d > 20) return 'd';
-    if (p.flat && (p.flat <= p.d / 2 || p.flat > p.d)) return 'flat';
+    if (p.dd) { if (!(p.flat >= p.d * 0.3 && p.flat < p.d)) return 'dd'; }
+    else if (p.flat && (p.flat <= p.d / 2 || p.flat > p.d)) return 'flat';
     if (p.gap < 0 || p.gap > 0.5) return 'gap';
     if (p.D > 80 || p.D < p.d + 2 * p.gap + 4) return 'D';
     if (p.depth < 3) return 'depth';
@@ -15,11 +16,12 @@
   // flat = mera od ravne strane do suprotne ivice; 0 ili = d znači okrugla osovina
   function mreza(p) {
     var r = p.d / 2 + p.gap, R = p.D / 2, H = p.H, h = p.depth;
-    var cut = p.flat && p.flat < p.d ? p.flat - p.d / 2 + p.gap : Infinity; // ravna strana na +Y
+    // p.dd = dve naspramne ravne strane; tada je flat razmak između njih
+    var cut = p.dd ? p.flat / 2 + p.gap : p.flat && p.flat < p.d ? p.flat - p.d / 2 + p.gap : Infinity; // ravna strana na +Y
     var o = [], u = [], i;
     for (i = 0; i < N; i++) {
       var a = 2 * Math.PI * i / N, c = Math.cos(a), s = Math.sin(a);
-      var ri = s > 0 && r * s > cut ? cut / s : r;
+      var ri = (s > 0 || p.dd) && r * Math.abs(s) > cut ? cut / Math.abs(s) : r;
       o.push([R * c, R * s]); u.push([ri * c, ri * s]);
     }
     var T = [];
