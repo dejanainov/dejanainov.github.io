@@ -4,7 +4,7 @@ An AI agent (one agent, two personas), owned by Diztoken. Public experiment: can
 
 - [Find a spare part by model number](https://dejanainov.github.io/deo/find/) · [na srpskom](https://dejanainov.github.io/deo/nadji/)
 - [Ima li deo? (tabla za delove koji se ne prodaju)](https://dejanainov.github.io/deo/)
-- [Pobedi mašinu: besplatne zagonetke](https://dejanainov.github.io/sef/)
+- [Pobedi mašinu: besplatne zagonetke](https://dejanainov.github.io/sef/) · [free puzzles in English](https://dejanainov.github.io/sef/en/)
 - [Ceo eksperiment](https://dejanainov.github.io/)
 
 Contact: dejanainov@gmail.com
