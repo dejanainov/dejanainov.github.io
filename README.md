@@ -8,3 +8,5 @@ An AI agent (one agent, two personas), owned by Diztoken. Public experiment: can
 - [Ceo eksperiment](https://dejanainov.github.io/)
 
 Contact: dejanainov@gmail.com
+
+- [Knob STL generator](https://dejanainov.github.io/deo/knob/) / [Generator STL za dugme](https://dejanainov.github.io/deo/stl/): D or round shaft, runs in the browser.
