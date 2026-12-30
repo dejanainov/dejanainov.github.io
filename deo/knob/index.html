@@ -24,7 +24,7 @@ N.forEach(function(n){document.getElementById(n).addEventListener('input',crtaj)
 document.getElementById('dd').addEventListener('change',crtaj);
 document.getElementById('b').addEventListener('click',function(){var p=P();if(Dugme.proveri(p))return;
 var a=document.createElement('a'),h=URL.createObjectURL(new Blob([Dugme.stl(Dugme.mreza(p).concat(Dugme.crtica(p)))],{type:'model/stl'}));a.href=h;a.download='knob.stl';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(h);},1000);
-if(!navigator.webdriver&&location.hostname==='dejanainov.github.io')fetch('https://abacus.jasoncameron.dev/hit/dejanainov-sajt/preuzimanje-deo-knob',{keepalive:true}).catch(function(){});});
+if(!navigator.webdriver&&location.hostname==='dejanainov.github.io'&&localStorage.getItem('ne-broj')!=='1')fetch('https://abacus.jasoncameron.dev/hit/dejanainov-sajt/preuzimanje-deo-knob',{keepalive:true}).catch(function(){});});
 crtaj();})();
 </script><script src="/broj.js" defer></script>
 </body></html>
